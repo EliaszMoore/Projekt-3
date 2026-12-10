@@ -20,7 +20,8 @@ let firstPoint = false
 let roadMode;
 
 async function setup() {
-  createCanvas(1400,800);
+  var canvas = createCanvas(1400,800);
+  canvas.parent('sketch-holder');
 
   b1 = await loadImage('./assets/Bu1.png');
   b2 = await loadImage('./assets/Bu2.png');
