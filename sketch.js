@@ -20,9 +20,10 @@ let firstPoint = false
 let roadMode;
 
 async function setup() {
+  //parent createCanvas to canvas for html
   var canvas = createCanvas(1400,800);
   canvas.parent('sketch-holder');
-
+//pre-load images
   b1 = await loadImage('./assets/Bu1.png');
   b2 = await loadImage('./assets/Bu2.png');
   backG = await loadImage('./assets/back.png');
@@ -33,7 +34,9 @@ async function setup() {
   currentBil = b1;
 }
 
+//main function that draws everything
 function draw(){
+  //image background
   background(50);
   image(backG,0,0,width, height);
   
@@ -42,36 +45,45 @@ function draw(){
   strokeWeight(15);
 }
 
+//This function makes the repository to select buildings
 function buildingSide(){
   fill(160);
   push();
   stroke(130);
   rect(-15,-15,300,height+30);
   pop();
+  //places the images
   image(b1,30,50,200,200);
   image(b2,40,250,200,200);
   image(light,-130,500,400,400);
   image(b3,30,430,200,200);
   image(bench,-10,500,400,400);
 
+  //for loop that keeps the buildings added to the array from going away
   for (let i = 0; i < buildings.length; i++){
     image(buildings[i][0],buildings[i][1],buildings[i][2], 200,200);
   }
 
+  //allows the selected building to follow the mouse
   if (buildMode == 1 && mouseX > 300){
     image(currentBil,mouseX-100,mouseY-100,200,200);
   }
 
 }
 
+//function that controls the keybinds
 function keyPressed (){
+  //'R' simply stops the line from drawing from the last point click on
   if (key === 'r') {
     firstPoint = false;
   }
+  //'C' deletes everything in roads  and buildings arrays
   if (key === 'c'){
     roads = [];
     buildings = [];
   }
+  //'B' simply turns building mode on and off, 0 means no buildings (so roads are placed instead)
+  //when buildMode equals 1, buildings are placed instead of roads
   if (key == "b"){
     if (buildMode == 0){
       buildMode = 1;
@@ -81,8 +93,10 @@ function keyPressed (){
   }
 }
 
+//function that makes the roads
 function drawRoads(){
   for (let i = 0; i < roads.length; i++){
+    //roads are made of overlapped lines
     push();
     strokeWeight(25);
     stroke(100);
@@ -103,6 +117,7 @@ function drawRoads(){
     pop();
   }
 
+  //contains the lines for the road
   if (firstPoint){
     push();
     strokeWeight(25);
@@ -125,18 +140,21 @@ function drawRoads(){
   }
 }
 
+
 function mousePressed(){
+  //build mode equals 0, roads are activated
   if (buildMode == 0){
+    //if there is no first point for the road, this starts one
     if (!firstPoint){
       roadStartX = mouseX;
      roadStartY = mouseY;
      firstPoint = true;
-   } else {
+   } else {//if there is a first point, this continues from it
      let lineX1 = roadStartX;
      let lineY1 = roadStartY;
      let lineX2 = mouseX;
      let lineY2 = mouseY;
-
+    //adds roads to array
      roads.push([lineX1, lineY1, lineX2, lineY2]);
 
      roadStartX = mouseX;
@@ -144,11 +162,13 @@ function mousePressed(){
 
     }
   }
-
+    //buildMode equals 1, buildings are placed
   if (buildMode == 1 && mouseX > 300){
     let buildN = currentBil;
+    //adds buildings to the array
     buildings.push([buildN,mouseX-100,mouseY-100]);
   } else if (buildMode == 1 && mouseX < 300){
+    //allows selection of buildings in repository
     if (mouseY > 50 && mouseY < 250){
       currentBil = b1;
     } else if (mouseY > 250 && mouseY < 450){
