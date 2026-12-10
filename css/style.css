@@ -1,0 +1,51 @@
+html,
+body {
+    font-family: 'Courier New', Courier, monospace;
+    margin: auto;
+    display: block;
+    justify-content: center;
+    padding: 10px;
+    min-height: 100vh;
+    background-color: #5a4444;
+    background-image: url("/assets/background.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+h1 {
+    text-align: center;
+    margin: auto;
+    padding-top: 30px;
+    text-decoration: underline;
+    font-size: 2.5em;
+    text-shadow: 0.03em 0.03em 0.07em #f3dcbf;
+}
+
+
+.p1 {
+    font-size: 1.5em;
+    font-weight: bold;
+    text-align: center;
+}
+
+
+.backg {
+    background-color: rgb(244, 248, 196);
+    padding: 2px 6px;
+    border-radius: 4px
+}
+
+p {
+    text-align: center;
+    font-weight: bold; 
+    font-size: 1.2em;
+}
+
+canvas {
+    display: block;
+    margin: auto;
+    width: 100%;
+    height: 100%;
+    border: 5px solid #010101
+}
+
